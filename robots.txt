@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://glas-gebaeudereinigung-frank-konstanz.aurora-innovations.de/sitemap.xml

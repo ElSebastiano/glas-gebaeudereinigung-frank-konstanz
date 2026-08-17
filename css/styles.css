@@ -325,8 +325,10 @@ section { padding-block: var(--space-6); }
 }
 .pane-clean {
   background:
-    linear-gradient(150deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 35%),
-    linear-gradient(200deg, #7fd6df 0%, #4fb8c4 35%, #1f6472 75%, #0f3b4d 100%);
+    linear-gradient(150deg, rgba(127, 214, 223, 0.28) 0%, rgba(15, 59, 77, 0.15) 45%, rgba(10, 40, 48, 0.65) 100%),
+    url("../assets/img/hero-fensterreinigung.jpg");
+  background-size: cover;
+  background-position: center 30%;
   clip-path: inset(0 100% 0 0);
   animation: wipe-reveal 2.6s 0.4s ease-in-out forwards;
 }
@@ -385,6 +387,18 @@ section { padding-block: var(--space-6); }
 @keyframes label-in {
   to { opacity: 1; transform: translateX(0); }
 }
+.media-tag {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  background: rgba(10, 40, 48, 0.6);
+  color: rgba(234, 243, 244, 0.85);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
 @media (prefers-reduced-motion: reduce) {
   .pane-clean { animation: none; clip-path: inset(0 0 0 0); }
   .squeegee-bar { display: none; }
@@ -432,6 +446,15 @@ section { padding-block: var(--space-6); }
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+.card-media {
+  aspect-ratio: 4 / 3;
+  margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) var(--space-3);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  overflow: hidden;
+  position: relative;
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition); }
+.card:hover .card-media img { transform: scale(1.05); }
 .card-icon {
   width: 52px;
   height: 52px;
@@ -469,24 +492,20 @@ section { padding-block: var(--space-6); }
   overflow: hidden;
   box-shadow: var(--shadow-md);
 }
-.owner-graphic::before {
+.owner-graphic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.owner-graphic::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 30% 20%, rgba(79,184,196,0.5), transparent 50%),
-    repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 22px);
-}
-.owner-graphic .monogram {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 5.5rem;
-  color: rgba(255,255,255,0.92);
+    linear-gradient(160deg, rgba(15, 59, 77, 0.55) 0%, rgba(10, 40, 48, 0.35) 55%, rgba(10, 40, 48, 0.7) 100%),
+    radial-gradient(circle at 30% 20%, rgba(79,184,196,0.35), transparent 50%);
 }
 .stat-row { display: flex; gap: var(--space-4); margin-top: var(--space-3); }
 .stat-row strong { display: block; font-family: var(--font-heading); font-size: 2rem; color: var(--color-primary); }
